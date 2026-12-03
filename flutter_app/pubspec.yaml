@@ -1,7 +1,7 @@
 name: materialistic
 description: "Material design Hacker News client."
 publish_to: 'none'
-version: 3.8.11+3008011
+version: 3.8.12+3008012
 
 environment:
   sdk: ^3.13.5
