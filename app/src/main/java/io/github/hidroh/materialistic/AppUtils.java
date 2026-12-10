@@ -59,6 +59,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import androidx.annotation.AttrRes;
 import androidx.annotation.DimenRes;
@@ -71,6 +72,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.util.Pair;
 import androidx.core.view.GravityCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import io.github.hidroh.materialistic.accounts.UserServices;
 import io.github.hidroh.materialistic.annotation.PublicApi;
 import io.github.hidroh.materialistic.data.HackerNewsClient;
 import io.github.hidroh.materialistic.data.Item;
@@ -87,6 +89,7 @@ public class AppUtils {
     private static final String ABBR_MINUTE = "m";
     private static final String PLAY_STORE_URL = "market://details?id=" + BuildConfig.APPLICATION_ID;
     private static final String FORMAT_HTML_COLOR = "%06X";
+    private static final AtomicBoolean sLoginVerified = new AtomicBoolean();
     public static final int HOT_THRESHOLD_HIGH = 300;
     public static final int HOT_THRESHOLD_NORMAL = 100;
     static final int HOT_THRESHOLD_LOW = 10;
@@ -313,6 +316,8 @@ public class AppUtils {
 
     @SuppressLint("MissingPermission")
     public static Pair<String, String> getCredentials(Context context) {
+        // The username is a public identifier and lives in SharedPreferences. The
+        // password is only ever stored in AccountManager; it is never written to prefs.
         String username = Preferences.getUsername(context);
         if (TextUtils.isEmpty(username)) {
             return null;
@@ -325,6 +330,30 @@ public class AppUtils {
             }
         }
         return null;
+    }
+
+    /**
+     * Verifies a saved login once per process, then clears it if HN rejects the
+     * credentials. Network failures leave the local login untouched. Subsequent
+     * calls are no-ops, so this is cheap to call from every app start.
+     */
+    public static void verifyLoginOnce(Context context, UserServices userServices) {
+        if (!sLoginVerified.compareAndSet(false, true)) {
+            return;
+        }
+        if (TextUtils.isEmpty(Preferences.getUsername(context))) {
+            return;
+        }
+        Context appContext = context.getApplicationContext();
+        userServices.verifyCredentials(appContext, new UserServices.Callback() {
+            @Override
+            public void onDone(boolean successful) {
+                if (!successful) {
+                    // HN rejected the saved credentials: stop treating them as logged in.
+                    Preferences.setUsername(appContext, null);
+                }
+            }
+        });
     }
 
     /**

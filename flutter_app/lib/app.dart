@@ -11,6 +11,7 @@ import 'core/settings/settings_controller.dart';
 import 'core/share_intent.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
+import 'src/push/push_service.dart';
 
 class MaterialisticApp extends ConsumerWidget {
   const MaterialisticApp({super.key});
@@ -88,12 +89,19 @@ class _DeepLinkListener extends ConsumerStatefulWidget {
 class _DeepLinkListenerState extends ConsumerState<_DeepLinkListener> {
   final _appLinks = AppLinks();
   StreamSubscription<Uri>? _subscription;
+  StreamSubscription<PushMessage>? _pushSubscription;
 
   @override
   void initState() {
     super.initState();
     _appLinks.getInitialLink().then(_handle).catchError((_) {});
     _subscription = _appLinks.uriLinkStream.listen(_handle, onError: (_) {});
+    // FCM only renders the system tray when the app is backgrounded; while it
+    // is in the foreground the message reaches this stream instead. The stream
+    // is inert unless Firebase was configured at build time.
+    _pushSubscription = PushService.instance.onForegroundMessage.listen(
+      _showPush,
+    );
     ShareIntentService.listen(_handleSharedText);
     ShareIntentService.initialText().then((text) {
       if (text != null) _handleSharedText(text);
@@ -103,7 +111,20 @@ class _DeepLinkListenerState extends ConsumerState<_DeepLinkListener> {
   @override
   void dispose() {
     _subscription?.cancel();
+    _pushSubscription?.cancel();
     super.dispose();
+  }
+
+  void _showPush(PushMessage message) {
+    if (!mounted) return;
+    final text = [
+      if (message.title.isNotEmpty) message.title,
+      if (message.body.isNotEmpty) message.body,
+    ].join('\n');
+    if (text.isEmpty) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(text)),
+    );
   }
 
   void _handle(Uri? uri) {

@@ -222,6 +222,7 @@ public class Preferences {
     }
 
     public static String getUsername(Context context) {
+        // Not a secret: the matching password lives only in AccountManager.
         return get(context, R.string.pref_username, null);
     }
 

@@ -69,6 +69,9 @@ the local database (`materialistic_flutter.db`).
 
 ## Dependency notes
 
+- `firebase_core` / `firebase_messaging` back the optional FCM client. They are
+  inert unless Firebase values are passed at build time; see
+  [push notifications](../docs/fcm.md).
 - `flutter_inappwebview` is pinned to the 6.2 beta line because 6.1.x uses a
   ProGuard default that Android Gradle Plugin 9 rejects.
 - `html` is pinned to 0.15.6 because `flutter_html` 3.0.0 imports an API removed

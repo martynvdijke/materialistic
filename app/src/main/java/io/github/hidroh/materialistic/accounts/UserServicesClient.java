@@ -96,6 +96,34 @@ public class UserServicesClient implements UserServices {
     }
 
     @Override
+    public void verifyCredentials(Context context, Callback callback) {
+        Pair<String, String> credentials = AppUtils.getCredentials(context);
+        if (credentials == null || TextUtils.isEmpty(credentials.second)) {
+            // Username is set but no matching account/password exists: stale login.
+            callback.onDone(false);
+            return;
+        }
+        // HN has no HTTP auth; replaying the login form is the cheapest proof that
+        // the saved credentials are still accepted. Forces no redirects (the
+        // shared client is built with followRedirects(false)), so 302 == accepted,
+        // 200 (login error page) == rejected, anything else is inconclusive.
+        execute(postLogin(credentials.first, credentials.second, false))
+                .flatMap(response -> {
+                    int code = response.code();
+                    response.close();
+                    if (code == HttpURLConnection.HTTP_MOVED_TEMP) {
+                        return Observable.just(true);
+                    }
+                    if (code == HttpURLConnection.HTTP_OK) {
+                        return Observable.just(false);
+                    }
+                    return Observable.error(new IOException("Unexpected response " + code));
+                })
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(callback::onDone, callback::onError);
+    }
+
+    @Override
     public boolean voteUp(Context context, String itemId, Callback callback) {
         Pair<String, String> credentials = AppUtils.getCredentials(context);
         if (credentials == null) {

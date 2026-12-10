@@ -44,6 +44,14 @@ public interface UserServices {
 
     void login(String username, String password, boolean createAccount, Callback callback);
 
+    /**
+     * Cheaply checks the saved credentials against HN.
+     * Calls back {@code false} only when HN explicitly rejects them; network or
+     * server failures are reported via {@link Callback#onError(Throwable)} so the
+     * caller can keep the local login.
+     */
+    void verifyCredentials(Context context, Callback callback);
+
     boolean voteUp(Context context, String itemId, Callback callback);
 
     void reply(Context context, String parentId, String text, Callback callback);

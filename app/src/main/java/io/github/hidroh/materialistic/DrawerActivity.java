@@ -37,11 +37,13 @@ import android.widget.TextView;
 
 import javax.inject.Inject;
 
+import io.github.hidroh.materialistic.accounts.UserServices;
 import io.github.hidroh.materialistic.annotation.Synthetic;
 
 public abstract class DrawerActivity extends InjectableActivity {
 
     @Inject AlertDialogBuilder mAlertDialogBuilder;
+    @Inject UserServices mUserServices;
     private ActionBarDrawerToggle mDrawerToggle;
     private DrawerLayout mDrawerLayout;
     @Synthetic View mDrawer;
@@ -89,6 +91,7 @@ public abstract class DrawerActivity extends InjectableActivity {
                 .registerOnSharedPreferenceChangeListener(mLoginListener);
         setUpDrawer();
         setUsername();
+        AppUtils.verifyLoginOnce(this, mUserServices);
     }
 
     @Override
@@ -194,9 +197,29 @@ public abstract class DrawerActivity extends InjectableActivity {
         mAlertDialogBuilder.init(this)
                 .setMessage(R.string.logout_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok, (dialog, which) ->
-                        Preferences.setUsername(this, null))
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> logout())
                 .show();
+    }
+
+    /**
+     * Removes the active HN account, which also deletes its password from
+     * AccountManager (the only place the password is stored), then clears the
+     * saved username. Accounts for other users are left alone so the account
+     * chooser keeps working.
+     */
+    @SuppressLint("MissingPermission")
+    private void logout() {
+        String username = Preferences.getUsername(this);
+        if (!TextUtils.isEmpty(username)) {
+            AccountManager accountManager = AccountManager.get(this);
+            for (Account account : accountManager.getAccountsByType(BuildConfig.APPLICATION_ID)) {
+                if (TextUtils.equals(username, account.name)) {
+                    accountManager.removeAccountExplicitly(account);
+                    break;
+                }
+            }
+        }
+        Preferences.setUsername(this, null);
     }
 
     private void navigate(Class<? extends Activity> activityClass) {
