@@ -1,3 +1,10 @@
+## [3.8.17](https://github.com/martynvdijke/materialistic/compare/v3.8.16...v3.8.17) (2026-12-11)
+
+
+### Bug Fixes
+
+* **play-store:** fail the release when the Play upload fails ([609c6de](https://github.com/martynvdijke/materialistic/commit/609c6de883ed406c5089440aa9346171b6119290))
+
 ## [3.8.16](https://github.com/martynvdijke/materialistic/compare/v3.8.15...v3.8.16) (2026-12-11)
 
 
