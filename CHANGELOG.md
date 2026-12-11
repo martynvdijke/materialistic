@@ -1,3 +1,10 @@
+## [3.8.16](https://github.com/martynvdijke/materialistic/compare/v3.8.15...v3.8.16) (2026-12-11)
+
+
+### Bug Fixes
+
+* **play-store:** do not auto-send changes for review ([496fe41](https://github.com/martynvdijke/materialistic/commit/496fe41db129f75e086d573092215a78996bbd2a))
+
 ## [3.8.15](https://github.com/martynvdijke/materialistic/compare/v3.8.14...v3.8.15) (2026-12-11)
 
 
