@@ -1,3 +1,11 @@
+## [3.8.15](https://github.com/martynvdijke/materialistic/compare/v3.8.14...v3.8.15) (2026-12-11)
+
+
+### Bug Fixes
+
+* **auth:** clear credentials on logout and validate saved login ([0181d71](https://github.com/martynvdijke/materialistic/commit/0181d71c8feb5df852c60f2809ee388fb52c9804))
+* **push:** add missing FCM push service sources ([8d59953](https://github.com/martynvdijke/materialistic/commit/8d599531be81dd61b9a61a7d82fce17bdbbcb2c3))
+
 ## [3.8.14](https://github.com/martynvdijke/materialistic/compare/v3.8.13...v3.8.14) (2026-12-08)
 
 ## [3.8.13](https://github.com/martynvdijke/materialistic/compare/v3.8.12...v3.8.13) (2026-12-05)
