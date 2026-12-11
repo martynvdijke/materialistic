@@ -1,3 +1,10 @@
+## [3.8.18](https://github.com/martynvdijke/materialistic/compare/v3.8.17...v3.8.18) (2026-12-11)
+
+
+### Bug Fixes
+
+* **play-store:** use the tracks input and publish to the closed testing track ([554ecb0](https://github.com/martynvdijke/materialistic/commit/554ecb08c5a06f6bdcb72b4d440c1f9f9fd03159))
+
 ## [3.8.17](https://github.com/martynvdijke/materialistic/compare/v3.8.16...v3.8.17) (2026-12-11)
 
 
