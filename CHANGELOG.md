@@ -1,3 +1,10 @@
+# [3.9.0](https://github.com/martynvdijke/materialistic/compare/v3.8.18...v3.9.0) (2026-12-12)
+
+
+### Features
+
+* **app:** show the app version in settings ([e1b9c68](https://github.com/martynvdijke/materialistic/commit/e1b9c68bfeea37d565fca0285eeea3cccbf10bed))
+
 ## [3.8.18](https://github.com/martynvdijke/materialistic/compare/v3.8.17...v3.8.18) (2026-12-11)
 
 
