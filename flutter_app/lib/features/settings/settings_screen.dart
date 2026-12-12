@@ -6,6 +6,7 @@ import '../../core/constants.dart';
 import '../../core/providers.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/version_label.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -178,11 +179,6 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(),
           _SectionHeader(l10n.about),
           ListTile(
-            leading: const Icon(Icons.info_outline),
-            title: Text(l10n.version),
-            subtitle: const Text(AppConstants.versionDisplay),
-          ),
-          ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
             title: Text(l10n.privacyPolicy),
             onTap: () => launchUrl(
@@ -216,7 +212,9 @@ class SettingsScreen extends ConsumerWidget {
               applicationVersion: AppConstants.version,
             ),
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 24),
+          const Center(child: VersionLabel()),
+          const SizedBox(height: 24),
         ],
       ),
     );
