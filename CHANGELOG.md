@@ -1,3 +1,5 @@
+## [3.9.1](https://github.com/martynvdijke/materialistic/compare/v3.9.0...v3.9.1) (2026-12-13)
+
 # [3.9.0](https://github.com/martynvdijke/materialistic/compare/v3.8.18...v3.9.0) (2026-12-12)
 
 
