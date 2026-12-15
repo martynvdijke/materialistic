@@ -1,3 +1,10 @@
+## [3.9.4](https://github.com/martynvdijke/materialistic/compare/v3.9.3...v3.9.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ui:** respect OS text scaling and improve feedback ([c76767e](https://github.com/martynvdijke/materialistic/commit/c76767e8365532f98e71843fe33abdda62d2ad2d))
+
 ## [3.9.3](https://github.com/martynvdijke/materialistic/compare/v3.9.2...v3.9.3) (2026-12-14)
 
 ## [3.9.2](https://github.com/martynvdijke/materialistic/compare/v3.9.1...v3.9.2) (2026-12-14)
