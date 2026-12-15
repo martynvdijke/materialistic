@@ -23,6 +23,7 @@ class _ItemScreenState extends ConsumerState<ItemScreen> {
   Item? _item;
   List<CommentNode> _comments = const [];
   final _collapsed = <int>{};
+  final _voted = <int>{};
   bool _loading = true;
   bool _loadingComments = false;
   Object? _error;
@@ -88,12 +89,18 @@ class _ItemScreenState extends ConsumerState<ItemScreen> {
       _requireLogin();
       return;
     }
+    if (_voted.contains(item.id)) return;
+    // Optimistically mark the item as voted and show the extra point; roll it
+    // back if Hacker News rejects the vote.
+    setState(() => _voted.add(item.id));
     final success = await auth.vote(item);
     if (!mounted) return;
-    final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(success ? l10n.saved : l10n.postingFailed)),
-    );
+    if (!success) setState(() => _voted.remove(item.id));
+    if (!success) {
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.postingFailed)));
+    }
   }
 
   Future<void> _share(Item item) async {
@@ -286,8 +293,11 @@ class _ItemScreenState extends ConsumerState<ItemScreen> {
         itemCount: 1 + (comments.isEmpty ? 1 : comments.length),
         itemBuilder: (context, index) {
           if (index == 0) {
+            final headerVoted = _voted.contains(item.id);
             return _ItemHeader(
               item: item,
+              score: item.score + (headerVoted ? 1 : 0),
+              voted: headerVoted,
               onReply: _reply,
               onUpvote: _upvote,
               onOpenLink: _openLink,
@@ -326,6 +336,7 @@ class _ItemScreenState extends ConsumerState<ItemScreen> {
             },
             onReply: () => _reply(node.item),
             onUpvote: () => _upvote(node.item),
+            voted: _voted.contains(node.item.id),
           );
         },
       ),
@@ -336,6 +347,8 @@ class _ItemScreenState extends ConsumerState<ItemScreen> {
 class _ItemHeader extends StatelessWidget {
   const _ItemHeader({
     required this.item,
+    required this.score,
+    required this.voted,
     required this.onReply,
     required this.onUpvote,
     required this.onOpenLink,
@@ -343,6 +356,8 @@ class _ItemHeader extends StatelessWidget {
   });
 
   final Item item;
+  final int score;
+  final bool voted;
   final ValueChanged<Item> onReply;
   final ValueChanged<Item> onUpvote;
   final VoidCallback onOpenLink;
@@ -382,7 +397,7 @@ class _ItemHeader extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  '${item.score} ${l10n.points} ${l10n.by} ${item.by ?? l10n.unknown}',
+                  '$score ${l10n.points} ${l10n.by} ${item.by ?? l10n.unknown}',
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ),
@@ -404,8 +419,8 @@ class _ItemHeader extends StatelessWidget {
             spacing: 4,
             children: [
               TextButton.icon(
-                onPressed: () => onUpvote(item),
-                icon: const Icon(Icons.arrow_upward, size: 18),
+                onPressed: voted ? null : () => onUpvote(item),
+                icon: Icon(voted ? Icons.check : Icons.arrow_upward, size: 18),
                 label: Text(l10n.upvote),
               ),
               TextButton.icon(
@@ -438,6 +453,7 @@ class _CommentTile extends StatelessWidget {
     required this.onToggle,
     required this.onReply,
     required this.onUpvote,
+    required this.voted,
   });
 
   final CommentNode node;
@@ -449,6 +465,7 @@ class _CommentTile extends StatelessWidget {
   final VoidCallback onToggle;
   final VoidCallback onReply;
   final VoidCallback onUpvote;
+  final bool voted;
 
   @override
   Widget build(BuildContext context) {
@@ -500,7 +517,14 @@ class _CommentTile extends StatelessWidget {
             Row(
               children: [
                 TextButton(onPressed: onReply, child: Text(l10n.reply)),
-                TextButton(onPressed: onUpvote, child: Text(l10n.upvote)),
+                TextButton.icon(
+                  onPressed: voted ? null : onUpvote,
+                  icon: Icon(
+                    voted ? Icons.check : Icons.arrow_upward,
+                    size: 16,
+                  ),
+                  label: Text(l10n.upvote),
+                ),
               ],
             ),
           ],

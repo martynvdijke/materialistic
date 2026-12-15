@@ -111,10 +111,20 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           onSubmitted: _search,
         ),
         actions: [
-          IconButton(
-            tooltip: _byDate ? l10n.sortRecent : l10n.sortRelevant,
-            icon: Icon(_byDate ? Icons.schedule : Icons.sort),
-            onPressed: _toggleSort,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Center(
+              child: Tooltip(
+                message: _byDate ? l10n.sortRecent : l10n.sortRelevant,
+                child: ActionChip(
+                  avatar: Icon(_byDate ? Icons.schedule : Icons.sort, size: 18),
+                  label: Text(_byDate ? l10n.sortRecent : l10n.sortRelevant),
+                  onPressed: _toggleSort,
+                  visualDensity: VisualDensity.compact,
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                ),
+              ),
+            ),
           ),
           IconButton(
             tooltip: l10n.search,

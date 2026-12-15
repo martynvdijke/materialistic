@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/network/hn_auth_service.dart';
 import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -94,12 +95,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ],
             if (_error != null) ...[
               const SizedBox(height: 16),
-              Text(
-                _error == 'Invalid username or password'
-                    ? l10n.credentialsInvalid
-                    : _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
+              Text(switch (_error) {
+                HnAuthErrors.invalidCredentials => l10n.credentialsInvalid,
+                HnAuthErrors.network => l10n.noConnection,
+                _ => l10n.error,
+              }, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ],
             const SizedBox(height: 24),
             FilledButton(

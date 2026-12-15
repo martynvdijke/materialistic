@@ -53,10 +53,12 @@ class MaterialisticApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       builder: (context, child) {
         final media = MediaQuery.of(context);
+        final textScaler = _AppTextScaler(
+          media.textScaler,
+          settings.textSize.scale,
+        ).clamp(minScaleFactor: 0.5, maxScaleFactor: 3.0);
         return MediaQuery(
-          data: media.copyWith(
-            textScaler: TextScaler.linear(settings.textSize.scale),
-          ),
+          data: media.copyWith(textScaler: textScaler),
           child: _DeepLinkListener(child: child ?? const SizedBox.shrink()),
         );
       },
@@ -75,6 +77,36 @@ class MaterialisticApp extends ConsumerWidget {
     ThemeStyle.solarized => ThemeStyle.solarizedDark,
     _ => style,
   };
+}
+
+/// Applies the in-app text-size preference on top of the platform text scale.
+///
+/// The ambient scaler carries the OS accessibility setting (which can be
+/// non-linear on recent Android versions); the app preference multiplies it
+/// rather than replacing it, so both stay effective.
+class _AppTextScaler extends TextScaler {
+  const _AppTextScaler(this.ambient, this.appScale);
+
+  final TextScaler ambient;
+  final double appScale;
+
+  @override
+  double scale(double fontSize) => ambient.scale(fontSize) * appScale;
+
+  // Required by the abstract TextScaler API; kept for compatibility.
+  // ignore: deprecated_member_use
+  @override
+  double get textScaleFactor => ambient.textScaleFactor * appScale;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is _AppTextScaler &&
+          other.ambient == ambient &&
+          other.appScale == appScale;
+
+  @override
+  int get hashCode => Object.hash(ambient, appScale);
 }
 
 class _DeepLinkListener extends ConsumerStatefulWidget {

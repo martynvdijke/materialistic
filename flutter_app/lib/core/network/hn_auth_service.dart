@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
@@ -6,6 +7,14 @@ import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../constants.dart';
+
+/// Error values carried by [AuthResult.error]. The UI maps them to localized
+/// messages; raw Dio/network messages are never shown to the user.
+class HnAuthErrors {
+  static const invalidCredentials = 'Invalid username or password';
+  static const network = 'network';
+  static const unknown = 'unknown';
+}
 
 class HnAuthException implements Exception {
   HnAuthException(this.message);
@@ -97,11 +106,32 @@ class HnAuthService {
       final authenticated =
           body.contains('user?id=$username') || body.contains('logout');
       if (!authenticated) {
-        return const AuthResult.failure('Invalid username or password');
+        return const AuthResult.failure(HnAuthErrors.invalidCredentials);
       }
       return AuthResult.success(username);
     } on DioException catch (error) {
-      return AuthResult.failure(error.message ?? 'Network error');
+      return AuthResult.failure(
+        _isNetworkError(error) ? HnAuthErrors.network : HnAuthErrors.unknown,
+      );
+    }
+  }
+
+  static bool _isNetworkError(DioException error) {
+    switch (error.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+      case DioExceptionType.transformTimeout:
+      case DioExceptionType.connectionError:
+        return true;
+      case DioExceptionType.unknown:
+        return error.error is SocketException ||
+            error.error is HandshakeException ||
+            error.error is TimeoutException;
+      case DioExceptionType.badCertificate:
+      case DioExceptionType.badResponse:
+      case DioExceptionType.cancel:
+        return false;
     }
   }
 
