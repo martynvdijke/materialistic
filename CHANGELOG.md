@@ -1,3 +1,10 @@
+## [3.9.7](https://github.com/martynvdijke/materialistic/compare/v3.9.6...v3.9.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* **play-store:** publish releases to the closed testing track by default ([d26eadf](https://github.com/martynvdijke/materialistic/commit/d26eadf7f6d6144f0aebe6d24e7b3609ded48089))
+
 ## [3.9.6](https://github.com/martynvdijke/materialistic/compare/v3.9.5...v3.9.6) (2026-12-22)
 
 ## [3.9.5](https://github.com/martynvdijke/materialistic/compare/v3.9.4...v3.9.5) (2026-12-21)
