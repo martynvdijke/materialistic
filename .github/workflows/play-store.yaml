@@ -123,3 +123,7 @@ jobs:
           tracks: ${{ vars.GOOGLE_PLAY_TRACK || 'alpha' }}
           status: ${{ vars.GOOGLE_PLAY_RELEASE_STATUS || 'completed' }}
           releaseName: ${{ inputs.version }}
+          # Google Play refuses fully-automatic review submission for this
+          # account; upload the edit and leave sending it for review to the
+          # Play Console UI.
+          changesNotSentForReview: true
