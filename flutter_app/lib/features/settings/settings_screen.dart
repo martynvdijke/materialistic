@@ -179,6 +179,15 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(),
           _SectionHeader(l10n.about),
           ListTile(
+            leading: const Icon(Icons.mail_outline),
+            title: Text(l10n.contact),
+            subtitle: const Text('martijnvdijke600@gmail.com'),
+            onTap: () => launchUrl(
+              Uri.parse(AppConstants.contactUrl),
+              mode: LaunchMode.externalApplication,
+            ),
+          ),
+          ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
             title: Text(l10n.privacyPolicy),
             onTap: () => launchUrl(

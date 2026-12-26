@@ -133,6 +133,7 @@ class AppLocalizations {
   String get extraLarge => _t('extraLarge');
   String get version => _t('version');
   String get sourceCode => _t('sourceCode');
+  String get contact => _t('contact');
   String get privacyPolicy => _t('privacyPolicy');
   String get termsOfService => _t('termsOfService');
   String get deleteLocalData => _t('deleteLocalData');
@@ -297,6 +298,7 @@ class AppLocalizations {
     'extraLarge': 'Extra large',
     'version': 'Version',
     'sourceCode': 'Source code',
+    'contact': 'Contact',
     'privacyPolicy': 'Privacy policy',
     'termsOfService': 'Terms of service',
     'deleteLocalData': 'Delete local account data',
@@ -457,6 +459,7 @@ class AppLocalizations {
     'extraLarge': 'Muy grande',
     'version': 'Versión',
     'sourceCode': 'Código fuente',
+    'contact': 'Contacto',
     'privacyPolicy': 'Política de privacidad',
     'termsOfService': 'Términos del servicio',
     'deleteLocalData': 'Eliminar datos locales de la cuenta',
@@ -617,6 +620,7 @@ class AppLocalizations {
     'extraLarge': '特大',
     'version': '版本',
     'sourceCode': '源代码',
+    'contact': '联系我们',
     'privacyPolicy': '隐私政策',
     'termsOfService': '服务条款',
     'deleteLocalData': '删除本地账户数据',

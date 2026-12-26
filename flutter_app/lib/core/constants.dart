@@ -21,6 +21,8 @@ abstract final class AppConstants {
       'https://martynvdijke.github.io/materialistic/terms.html';
   static const sourceCodeUrl = 'https://github.com/martynvdijke/materialistic';
 
+  static const contactUrl = 'https://martynvdijke.github.io/legal/contact.html';
+
   // Hacker News handles account deletion itself; the app cannot delete an HN
   // account. This FAQ explains the request process (email hn@ycombinator.com).
   static const hnAccountDeletionUrl =
