@@ -1,3 +1,10 @@
+## [3.9.8](https://github.com/martynvdijke/materialistic/compare/v3.9.7...v3.9.8) (2026-12-26)
+
+
+### Bug Fixes
+
+* **play-store:** leave materialistic review submission to the Play Console ([b2fa7a4](https://github.com/martynvdijke/materialistic/commit/b2fa7a4aae33206447f48b36fff1a82f6c0e32de))
+
 ## [3.9.7](https://github.com/martynvdijke/materialistic/compare/v3.9.6...v3.9.7) (2026-12-26)
 
 
