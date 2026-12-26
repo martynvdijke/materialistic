@@ -1,3 +1,10 @@
+# [3.10.0](https://github.com/martynvdijke/materialistic/compare/v3.9.8...v3.10.0) (2026-12-26)
+
+
+### Features
+
+* **android:** add Contact entry to Settings pointing at the contact page ([7e5c7f7](https://github.com/martynvdijke/materialistic/commit/7e5c7f7d48134bb0a2baee9f8b014a002f49a33f))
+
 ## [3.9.8](https://github.com/martynvdijke/materialistic/compare/v3.9.7...v3.9.8) (2026-12-26)
 
 
